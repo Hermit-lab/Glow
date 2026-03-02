@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>励志签</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-primary: #1a0f0a;
+            --bg-secondary: #2d1810;
+            --gold: #d4a853;
+            --gold-light: #f0d78c;
+            --gold-dark: #a67c32;
+            --red: #8b2323;
+            --red-light: #c94c4c;
+            --cream: #f5e6d3;
+            --ink: #2c1810;
+            --paper: #fdf6e8;
+            --paper-dark: #e8dcc8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: var(--bg-primary);
+        }
+        html::-webkit-scrollbar, body::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* 马善政楷体 */
+        .calligraphy {
+            font-family: "Ma Shan Zheng", cursive;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(212, 168, 83, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 35, 35, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(45, 24, 16, 0.9) 0%, var(--bg-primary) 100%);
+            pointer-events: none;
+        }
+
+        .cloud-decoration {
+            position: fixed;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23d4a853' d='M30,100 Q50,80 70,100 Q90,80 110,100 Q130,80 150,100 Q170,80 190,100' stroke='none'/%3E%3C/svg%3E");
+            background-size: 200px;
+            animation: cloudDrift 60s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cloudDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        /* 性别选择页面 - 高级中国风 */
+        .gender-select {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            background: var(--bg-primary);
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .gender-select::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(212, 168, 83, 0.12) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 80%, rgba(139, 35, 35, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(212, 168, 83, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .gender-select::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23d4a853' stroke-width='0.5'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23d4a853' stroke-width='0.3'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23d4a853' stroke-width='0.2'/%3E%3C/svg%3E");
+            background-size: 150px;
+            pointer-events: none;
+        }
+
+        .gender-select.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .gender-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 装饰签筒 */
+        .gender-qian-tong {
+            width: 80px;
+            height: 120px;
+            margin-bottom: 30px;
+            position: relative;
+            animation: qianFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes qianFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .gender-qian-tong-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 90px;
+            background: linear-gradient(135deg, 
+                #5a3a1f 0%, 
+                #7b5a3b 20%, 
+                #8b6a4b 40%, 
+                #7a5a3a 60%, 
+                #6a4a2a 80%, 
+                #4a3a1a 100%);
+            border-radius: 4px 4px 25px 25px;
+            box-shadow: 
+                inset 0 10px 20px rgba(0,0,0,0.4),
+                inset 0 -8px 15px rgba(212, 168, 83, 0.1),
+                0 8px 20px rgba(0,0,0,0.5),
+                0 0 30px rgba(212, 168, 83, 0.1);
+        }
+
+        .gender-qian-tong-rim {
+            position: absolute;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 12px;
+            background: linear-gradient(180deg, 
+                var(--gold-light) 0%, 
+                var(--gold) 30%, 
+                var(--gold-dark) 70%, 
+                #5a4020 100%);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .gender-qian-sticks {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .gender-qian-stick {
+            width: 5px;
+            border-radius: 2px 2px 0 0;
+            position: relative;
+        }
+
+        .gender-qian-stick::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7px;
+            height: 7px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            border-radius: 50%;
+        }
+
+        .gender-qian-stick:nth-child(1) { height: 42px; background: linear-gradient(180deg, #c94c4c, #5a1515); transform: rotate(-10deg); }
+        .gender-qian-stick:nth-child(2) { height: 48px; background: linear-gradient(180deg, #d45a5a, #6a1a1a); transform: rotate(-4deg); }
+        .gender-qian-stick:nth-child(3) { height: 50px; background: linear-gradient(180deg, #c94c4c, #5a1515); transform: rotate(0deg); }
+        .gender-qian-stick:nth-child(4) { height: 46px; background: linear-gradient(180deg, #d45a5a, #6a1a1a); transform: rotate(4deg); }
+
+        .gender-title-wrapper {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .gender-title {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 52px;
+            color: var(--gold-light);
+            text-shadow: 
+                0 2px 4px rgba(0,0,0,0.3),
+                0 0 40px rgba(212, 168, 83, 0.4);
+            letter-spacing: 8px;
+        }
+
+        .gender-subtitle {
+            color: var(--cream);
+            opacity: 0.7;
+            font-size: 15px;
+            margin-bottom: 45px;
+            letter-spacing: 2px;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 25px;
+        }
+
+        .gender-btn {
+            width: 140px;
+            height: 170px;
+            border-radius: 20px;
+            border: 2px solid rgba(212, 168, 83, 0.25);
+            background: linear-gradient(180deg, 
+                rgba(212, 168, 83, 0.08) 0%, 
+                rgba(212, 168, 83, 0.02) 100%);
+            cursor: pointer;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gender-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .gender-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 168, 83, 0.15), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .gender-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+            box-shadow: 
+                0 12px 35px rgba(212, 168, 83, 0.25),
+                0 0 0 1px rgba(212, 168, 83, 0.1);
+        }
+
+        .gender-btn:hover::after {
+            opacity: 1;
+        }
+
+        .gender-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .gender-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .gender-btn.male .gender-icon {
+            background: linear-gradient(135deg, #5a9bd4 0%, #2e6db4 100%);
+        }
+
+        .gender-btn.female .gender-icon {
+            background: linear-gradient(135deg, #f5a0b8 0%, #e85a8c 100%);
+        }
+
+        .gender-label {
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: 26px;
+            color: var(--gold-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gender-desc {
+            font-size: 12px;
+            color: var(--cream);
+            opacity: 0.55;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 主页面加载动画 */
+        .page-loading {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .page-loaded {
+            opacity: 1;
+        }
+
+        .qian-container {
+            position: relative;
+            width: 140px;
+            height: 220px;
+            perspective: 1200px;
+            z-index: 10;
+        }
+
+        .qian-tong {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .qian-tong:hover {
+            transform: scale(1.03);
+        }
+
+        .qian-tong:active {
+            transform: scale(0.97);
+        }
+
+        .qian-tong-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75px;
+            height: 140px;
+            background: linear-gradient(135deg, 
+                #5a3a1f 0%, 
+                #7b5a3b 15%, 
+                #8b6a4b 30%, 
+                #7a5a3a 50%, 
+                #6a4a2a 70%, 
+                #4a3a1a 100%);
+            border-radius: 6px 6px 38px 38px;
+            box-shadow: 
+                inset 0 15px 30px rgba(0,0,0,0.5),
+                inset 0 -10px 20px rgba(212, 168, 83, 0.15),
+                inset 4px 0 10px rgba(255,255,255,0.05),
+                0 12px 30px rgba(0,0,0,0.6),
+                0 0 40px rgba(212, 168, 83, 0.08);
+        }
+
+        .qian-tong-body::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 100px;
+            background: linear-gradient(180deg, 
+                rgba(0,0,0,0.35) 0%, 
+                rgba(0,0,0,0.15) 40%, 
+                rgba(0,0,0,0.35) 100%);
+            border-radius: 3px 3px 30px 30px;
+        }
+
+        .qian-tong-body::after {
+            content: '';
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 82px;
+            height: 6px;
+            background: linear-gradient(180deg, 
+                rgba(212, 168, 83, 0.6) 0%, 
+                rgba(166, 124, 50, 0.8) 50%, 
+                rgba(100, 70, 30, 0.6) 100%);
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .qian-tong-rim {
+            position: absolute;
+            bottom: 135px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88px;
+            height: 18px;
+            background: linear-gradient(180deg, 
+                var(--gold-light) 0%, 
+                var(--gold) 25%, 
+                var(--gold-dark) 60%, 
+                #6a4a20 100%);
+            border-radius: 6px;
+            box-shadow: 
+                0 3px 12px rgba(0,0,0,0.4),
+                inset 0 -2px 6px rgba(0,0,0,0.3),
+                inset 0 1px 3px rgba(255,255,255,0.2);
+        }
+
+        .qian-tong-rim::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 12%;
+            width: 76%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.5), 
+                transparent);
+            border-radius: 2px;
+        }
+
+        .qian-sticks {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 85px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .qian-stick {
+            width: 7px;
+            border-radius: 2px 2px 0 0;
+            transform-origin: bottom center;
+            position: relative;
+        }
+
+        .qian-stick::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 9px;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(212, 168, 83, 0.7);
+        }
+
+        .qian-stick:nth-child(1) { 
+            height: 80px; 
+            background: linear-gradient(180deg, #c94c4c 0%, #8b2323 60%, #5a1515 100%); 
+            transform: rotate(-15deg) translateX(4px); 
+        }
+        .qian-stick:nth-child(2) { 
+            height: 88px; 
+            background: linear-gradient(180deg, #d45a5a 0%, #9b2a2a 60%, #6a1a1a 100%); 
+            transform: rotate(-7deg) translateX(2px); 
+        }
+        .qian-stick:nth-child(3) { 
+            height: 92px; 
+            background: linear-gradient(180deg, #c94c4c 0%, #8b2323 60%, #5a1515 100%); 
+            transform: rotate(0deg); 
+        }
+        .qian-stick:nth-child(4) { 
+            height: 85px; 
+            background: linear-gradient(180deg, #d45a5a 0%, #9b2a2a 60%, #6a1a1a 100%); 
+            transform: rotate(6deg) translateX(-2px); 
+        }
+        .qian-stick:nth-child(5) { 
+            height: 78px; 
+            background: linear-gradient(180deg, #c94c4c 0%, #8b2323 60%, #5a1515 100%); 
+            transform: rotate(12deg) translateX(-4px); 
+        }
+
+        @keyframes shakeQian {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            5% { transform: rotate(-20deg) translateY(-10px); }
+            10% { transform: rotate(20deg) translateY(-15px); }
+            15% { transform: rotate(-16deg) translateY(-8px); }
+            20% { transform: rotate(16deg) translateY(-18px); }
+            25% { transform: rotate(-14deg) translateY(-10px); }
+            30% { transform: rotate(14deg) translateY(-15px); }
+            35% { transform: rotate(-10deg) translateY(-8px); }
+            40% { transform: rotate(10deg) translateY(-12px); }
+            45% { transform: rotate(-8deg) translateY(-6px); }
+            50% { transform: rotate(8deg) translateY(-10px); }
+            55% { transform: rotate(-5deg) translateY(-5px); }
+            60% { transform: rotate(5deg) translateY(-8px); }
+            65% { transform: rotate(-3deg) translateY(-4px); }
+            70% { transform: rotate(3deg) translateY(-6px); }
+            75% { transform: rotate(-2deg) translateY(-3px); }
+            80% { transform: rotate(2deg) translateY(-4px); }
+            85% { transform: rotate(-1deg) translateY(-2px); }
+            90% { transform: rotate(1deg) translateY(-2px); }
+        }
+
+        .shaking {
+            animation: shakeQian 1.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        @keyframes stickJump {
+            0% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            10% { transform: translateX(-50%) translateY(-30px) rotate(-3deg); }
+            20% { transform: translateX(-50%) translateY(-70px) rotate(5deg); }
+            30% { transform: translateX(-50%) translateY(-45px) rotate(-4deg); }
+            40% { transform: translateX(-50%) translateY(-85px) rotate(3deg); }
+            50% { transform: translateX(-50%) translateY(-60px) rotate(-2deg); }
+            60% { transform: translateX(-50%) translateY(-90px) rotate(4deg); }
+            70% { transform: translateX(-50%) translateY(-50px) rotate(-3deg); }
+            80% { transform: translateX(-50%) translateY(-95px) rotate(2deg); }
+            90% { transform: translateX(-50%) translateY(-30px) rotate(-1deg); }
+            100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+        }
+
+        .sticks-jumping {
+            animation: stickJump 1.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 168, 83, 0.5)); }
+            50% { filter: drop-shadow(0 0 50px rgba(212, 168, 83, 1)) drop-shadow(0 0 80px rgba(212, 168, 83, 0.7)); }
+        }
+
+        .glowing {
+            animation: glowPulse 0.3s ease-in-out 6;
+        }
+
+        .particle-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-120px) scale(0); }
+        }
+
+        @keyframes particleSpread {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        .aura-ring {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(212, 168, 83, 0.6);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes auraExpand {
+            0% { width: 20px; height: 20px; opacity: 0.8; border-width: 3px; }
+            100% { width: 200px; height: 200px; opacity: 0; border-width: 1px; }
+        }
+
+        .aura-active {
+            animation: auraExpand 1s ease-out forwards;
+        }
+
+        .qian-card {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 100;
+        }
+
+        .qian-card.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .qian-card-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qian-image {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(212, 168, 83, 0.15);
+            transform: scale(0.8) translateY(30px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .qian-card.show .qian-image {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 10;
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        .qian-card.show .close-btn {
+            transform: scale(1);
+            opacity: 1;
+            transition-delay: 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1) !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--bg-primary);
+            stroke-width: 2.5;
+        }
+
+        .save-hint {
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 14px;
+            opacity: 0;
+            text-align: center;
+            transition: opacity 0.4s ease;
+        }
+
+        .qian-card.show .save-hint {
+            opacity: 0.7;
+            transition-delay: 0.5s;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 168, 83, 0.1);
+        }
+
+        .history-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 200;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .history-panel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .history-panel.open {
+            right: 0;
+        }
+
+        .history-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 150;
+        }
+
+        .history-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .history-item {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(212, 168, 83, 0.05);
+            border: 1px solid rgba(212, 168, 83, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(212, 168, 83, 0.1);
+            border-color: rgba(212, 168, 83, 0.3);
+            transform: translateX(-4px);
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .float-hint {
+            animation: floatText 2s ease-in-out infinite;
+        }
+
+        /* 性别标签 */
+        .gender-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-left: 6px;
+        }
+
+        .gender-tag.male {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .gender-tag.female {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f472b6;
+        }
+
+        @media (max-width: 480px) {
+            .qian-container { width: 120px; height: 190px; }
+            .qian-tong-body { width: 65px; height: 120px; }
+            .qian-tong-rim { width: 76px; height: 16px; bottom: 115px; }
+            .qian-sticks { bottom: 128px; height: 70px; }
+            .qian-stick:nth-child(1) { height: 68px; }
+            .qian-stick:nth-child(2) { height: 75px; }
+            .qian-stick:nth-child(3) { height: 78px; }
+            .qian-stick:nth-child(4) { height: 72px; }
+            .qian-stick:nth-child(5) { height: 65px; }
+            .save-hint { font-size: 13px; }
+            .close-btn { width: 36px; height: 36px; top: -14px; right: -14px; }
+            .close-btn svg { width: 18px; height: 18px; }
+            .gender-options { gap: 18px; }
+            .gender-btn { width: 120px; height: 150px; }
+            .gender-title { font-size: 42px; letter-spacing: 6px; }
+            .gender-icon { width: 54px; height: 54px; font-size: 26px; }
+            .gender-label { font-size: 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="cloud-decoration"></div>
+
+    <!-- 性别选择页面 -->
+    <div id="genderSelect" class="gender-select">
+        <div class="gender-content">
+            <!-- 装饰签筒 -->
+            <div class="gender-qian-tong">
+                <div class="gender-qian-sticks">
+                    <div class="gender-qian-stick"></div>
+                    <div class="gender-qian-stick"></div>
+                    <div class="gender-qian-stick"></div>
+                    <div class="gender-qian-stick"></div>
+                </div>
+                <div class="gender-qian-tong-rim"></div>
+                <div class="gender-qian-tong-body"></div>
+            </div>
+            
+            <div class="gender-title-wrapper">
+                <h1 class="gender-title">励志签</h1>
+            </div>
+            <p class="gender-subtitle">请选择您的性别，获取专属签文</p>
+            
+            <div class="gender-options">
+                <div class="gender-btn male" onclick="selectGender('male')">
+                    <div class="gender-icon">♂</div>
+                    <span class="gender-label">男生</span>
+                    <span class="gender-desc">获取男生专属签文</span>
+                </div>
+                <div class="gender-btn female" onclick="selectGender('female')">
+                    <div class="gender-icon">♀</div>
+                    <span class="gender-label">女生</span>
+                    <span class="gender-desc">获取女生专属签文</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主页面 -->
+    <main id="mainPage" class="min-h-screen min-h-[100dvh] flex flex-col items-center justify-center px-4 py-8 relative page-loading">
+        <header class="text-center mb-8">
+            <h1 class="calligraphy text-5xl md:text-6xl mb-3" style="color: var(--gold-light); text-shadow: 0 2px 20px rgba(212, 168, 83, 0.5);">
+                励志签
+            </h1>
+            <p class="text-base opacity-70" style="color: var(--cream);">每日三签，遇见更好的自己</p>
+        </header>
+
+        <div class="qian-container mb-6">
+            <div id="qianTong" class="qian-tong" onclick="drawQian()" role="button" aria-label="点击抽签" tabindex="0">
+                <div class="qian-sticks" id="qianSticks">
+                    <div class="qian-stick"></div>
+                    <div class="qian-stick"></div>
+                    <div class="qian-stick"></div>
+                    <div class="qian-stick"></div>
+                    <div class="qian-stick"></div>
+                </div>
+                <div class="qian-tong-rim"></div>
+                <div class="qian-tong-body"></div>
+                <div class="particle-container" id="particleContainer"></div>
+                <div class="aura-ring" id="auraRing"></div>
+            </div>
+        </div>
+
+        <p id="hintText" class="float-hint text-lg mb-8 cursor-pointer" style="color: var(--gold);" onclick="drawQian()">
+            点击签筒抽签
+        </p>
+
+        <div class="flex items-center gap-4 mb-8">
+            <div class="flex items-center gap-2">
+                <span style="color: var(--cream); opacity: 0.7;">今日剩余</span>
+                <span id="remainingCount" class="text-2xl font-bold" style="color: var(--gold-light);">3</span>
+                <span style="color: var(--cream); opacity: 0.7;">签</span>
+            </div>
+        </div>
+
+        <button id="historyBtn" class="btn btn-secondary flex items-center gap-2" onclick="openHistory()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            历史签文
+        </button>
+    </main>
+
+    <!-- 签文卡片 -->
+    <div id="qianCard" class="qian-card">
+        <div class="qian-card-content">
+            <button class="close-btn" onclick="closeQianCard()" aria-label="关闭">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <img id="qianImage" class="qian-image" src="" alt="签文">
+            <p class="save-hint">长按图片保存到相册</p>
+        </div>
+    </div>
+
+    <!-- 历史记录面板 -->
+    <div id="historyOverlay" class="history-overlay" onclick="closeHistory()"></div>
+    <aside id="historyPanel" class="history-panel">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="calligraphy text-2xl" style="color: var(--gold-light);">历史签文</h2>
+                <button onclick="closeHistory()" class="p-2 rounded-full transition-colors hover:bg-white/10" style="color: var(--cream);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="historyList" class="space-y-4"></div>
+            <p id="emptyHistory" class="text-center py-12 opacity-50" style="color: var(--cream); display: none;">
+                暂无抽签记录
+            </p>
+            <p class="text-center mt-6 opacity-50 text-sm" style="color: var(--cream);">
+                点击签文可预览并长按保存
+            </p>
+        </div>
+    </aside>
+
+    <canvas id="shareCanvas" style="position: fixed; left: -9999px; top: 0;" width="600" height="800"></canvas>
+
+    <script>
+        // ==================== 签文数据（带性别分类）====================
+        // gender: 'male' 男生专属, 'female' 女生专属, 'neutral' 中性通用
+        const QIAN_DATA = [
+            // ========== 女生专属 - 外貌 (10条) ==========
+            { id: 1, category: '外貌', title: '眉目如画', text: '你的眉眼精致动人，宛如水墨画卷中走出的佳人，一颦一笑皆是风景，令人心旷神怡。', gender: 'female' },
+            { id: 2, category: '外貌', title: '风姿绰约', text: '你的身姿轻盈曼妙，举手投足间散发着独特的魅力，无论走到哪里都是焦点所在。', gender: 'female' },
+            { id: 3, category: '外貌', title: '沉鱼落雁', text: '你的容颜绝美无双，美得让游鱼沉底、飞雁落地，是真正的倾国倾城之貌。', gender: 'female' },
+            { id: 4, category: '外貌', title: '亭亭玉立', text: '你身姿修长优雅，如同亭亭净植的荷花，不蔓不枝，自有清雅脱俗之美。', gender: 'female' },
+            { id: 5, category: '外貌', title: '国色天香', text: '你的美丽卓然出众，如同国色天香的牡丹，雍容华贵，令人一见难忘。', gender: 'female' },
+            { id: 6, category: '外貌', title: '冰肌玉骨', text: '你的肌肤晶莹剔透，骨相精致完美，如同冰雕玉琢一般，美得不染纤尘。', gender: 'female' },
+            { id: 7, category: '外貌', title: '明艳动人', text: '你的美明丽耀眼，如同初升的朝阳，温暖而充满活力，让人移不开目光。', gender: 'female' },
+            { id: 8, category: '外貌', title: '倾国倾城', text: '你的美貌惊为天人，足以令国家倾覆、城池陷落，是千载难逢的绝世容颜。', gender: 'female' },
+            { id: 9, category: '外貌', title: '唇红齿白', text: '你面容清秀可人，唇色红润、牙齿洁白，笑起来明媚灿烂，令人如沐春风。', gender: 'female' },
+            { id: 10, category: '外貌', title: '肤如凝脂', text: '你的肌肤细腻光滑，如同凝固的油脂般柔嫩，是上天赐予的天然美态。', gender: 'female' },
+            
+            // ========== 男生专属 - 外貌 (8条) ==========
+            { id: 11, category: '外貌', title: '气宇轩昂', text: '你的气质高贵不凡，举手投足间尽显优雅风度，无需刻意张扬，已然光芒四射。', gender: 'male' },
+            { id: 12, category: '外貌', title: '玉树临风', text: '你身姿挺拔如松，气质潇洒如风，行走间自有一番风流韵致，令人心生向往。', gender: 'male' },
+            { id: 13, category: '外貌', title: '英姿飒爽', text: '你英气勃发，身姿矫健有力，举手投足间尽显阳刚之美，是真正的英豪风范。', gender: 'male' },
+            { id: 14, category: '外貌', title: '仪表堂堂', text: '你相貌端正伟岸，气度不凡，让人一见便觉可靠可信，是真正的堂堂君子。', gender: 'male' },
+            { id: 15, category: '外貌', title: '鹤立鸡群', text: '你的气质卓然超群，在人群中如同仙鹤独立，一眼便能辨识，出众而不凡。', gender: 'male' },
+            { id: 16, category: '外貌', title: '神采奕奕', text: '你精神焕发，目光炯炯有神，整个人散发着蓬勃的生命力，令人为之振奋。', gender: 'male' },
+            { id: 17, category: '外貌', title: '剑眉星目', text: '你眉如利剑，眼若星辰，面容刚毅俊朗，是真正的英气逼人之相。', gender: 'male' },
+            { id: 18, category: '外貌', title: '风流倜傥', text: '你风度翩翩，洒脱不羁，举手投足间尽显潇洒自如，是真正的风流才子。', gender: 'male' },
+            
+            // ========== 中性 - 外貌 (2条) ==========
+            { id: 19, category: '外貌', title: '明眸善睐', text: '你的眼眸清澈明亮，如星辰般璀璨，流转之间尽显灵动之美，能够看进人心深处。', gender: 'neutral' },
+            { id: 20, category: '外貌', title: '才貌双全', text: '你既有出众的容貌，又有过人的才华，是真正的内外兼修之人。', gender: 'neutral' },
+            
+            // ========== 女生专属 - 内涵 (6条) ==========
+            { id: 21, category: '内涵', title: '兰心蕙质', text: '你的心地纯洁善良，品质高雅如同兰花，是真正的内外兼修之才。', gender: 'female' },
+            { id: 22, category: '内涵', title: '秀外慧中', text: '你外表秀丽，内心聪慧，是真正的内外兼美，才貌双全的难得之人。', gender: 'female' },
+            { id: 23, category: '内涵', title: '兰质蕙心', text: '你的品质如兰花般高雅，心地如蕙草般芬芳，是真正的德才兼备。', gender: 'female' },
+            { id: 24, category: '内涵', title: '温婉贤淑', text: '你性情温柔婉约，品德贤良淑德，是真正的贤良女子。', gender: 'female' },
+            { id: 25, category: '内涵', title: '楚楚动人', text: '你姿态娇柔，惹人怜爱，一颦一笑都牵动人心，是真正的惹人喜爱。', gender: 'female' },
+            { id: 26, category: '内涵', title: '知书达礼', text: '你熟读诗书，知书识礼，举手投足间尽显大家闺秀风范。', gender: 'female' },
+            
+            // ========== 男生专属 - 内涵 (6条) ==========
+            { id: 27, category: '内涵', title: '胸有丘壑', text: '你的内心深沉而有格局，如同山峦沟壑般丰富，胸中自有万千气象。', gender: 'male' },
+            { id: 28, category: '内涵', title: '腹有诗书', text: '你饱读诗书，学识渊博，言谈举止间自有一股书卷气，是真正的儒雅之士。', gender: 'male' },
+            { id: 29, category: '内涵', title: '文质彬彬', text: '你文采斐然，举止优雅，是真正的文雅君子，令人如沐春风。', gender: 'male' },
+            { id: 30, category: '内涵', title: '器宇不凡', text: '你的气度胸怀远超常人，是真正的格局远大之士。', gender: 'male' },
+            { id: 31, category: '内涵', title: '风度翩翩', text: '你举止洒脱，风度翩翩，是真正的风流雅士。', gender: 'male' },
+            { id: 32, category: '内涵', title: '儒雅风流', text: '你既有儒雅之风，又有洒脱之态，是真正的雅俗共赏。', gender: 'male' },
+            
+            // ========== 中性 - 内涵 (8条) ==========
+            { id: 33, category: '内涵', title: '温润如玉', text: '你的内在温良敦厚，如美玉般内敛而有光泽，不张扬却能温暖身边每一个人。', gender: 'neutral' },
+            { id: 34, category: '内涵', title: '慧心巧思', text: '你的心思细腻敏捷，总能从独特角度看待问题，用智慧化解困境，以巧思成就美好。', gender: 'neutral' },
+            { id: 35, category: '内涵', title: '气度雍容', text: '你的胸怀宽广博大，待人接物从容不迫，泰山崩于前而色不变，尽显大将风范。', gender: 'neutral' },
+            { id: 36, category: '内涵', title: '心如明镜', text: '你的内心澄澈通透，能照见世间万象却不被所染，始终保持着清醒与自在。', gender: 'neutral' },
+            { id: 37, category: '内涵', title: '虚怀若谷', text: '你的胸怀宽广谦虚，如同空谷一般能容纳万物，是真正有涵养的人。', gender: 'neutral' },
+            { id: 38, category: '内涵', title: '海纳百川', text: '你的胸怀如大海般宽广，能包容各种不同，是真正的格局远大之人。', gender: 'neutral' },
+            { id: 39, category: '内涵', title: '厚德载物', text: '你的品德深厚，能够承担重任、包容万物，是真正有大德行的人。', gender: 'neutral' },
+            { id: 40, category: '内涵', title: '冰雪聪明', text: '你的头脑聪慧过人，反应敏捷，如同冰雪般清澈透明，令人叹服。', gender: 'neutral' },
+            
+            // ========== 中性 - 学识 (14条) ==========
+            { id: 41, category: '学识', title: '博古通今', text: '你博览群书，学贯古今，谈吐间引经据典却不迂腐，以深厚学识滋养人生。', gender: 'neutral' },
+            { id: 42, category: '学识', title: '才高八斗', text: '你的才华横溢，思维敏捷，无论是文字还是言语都能信手拈来，令人叹服不已。', gender: 'neutral' },
+            { id: 43, category: '学识', title: '妙语连珠', text: '你的谈吐幽默风趣又不失深度，每一句话都恰到好处，让人如沐春风、受益匪浅。', gender: 'neutral' },
+            { id: 44, category: '学识', title: '学富五车', text: '你的知识储备极其丰富，如同五车之书，是真正的博学多才之士。', gender: 'neutral' },
+            { id: 45, category: '学识', title: '出口成章', text: '你的文采斐然，说话如同写文章般精彩，字字珠玑，令人敬佩。', gender: 'neutral' },
+            { id: 46, category: '学识', title: '满腹经纶', text: '你的学识渊博精深，对各种学问都有独到见解，是真正的饱学之士。', gender: 'neutral' },
+            { id: 47, category: '学识', title: '文采斐然', text: '你的文章写得极为出色，文笔优美流畅，是真正的文学才子。', gender: 'neutral' },
+            { id: 48, category: '学识', title: '才华横溢', text: '你的才华多方面绽放，无论是文学、艺术还是其他领域，都能展现出色。', gender: 'neutral' },
+            { id: 49, category: '学识', title: '学贯中西', text: '你融会贯通中西学问，视野开阔，是真正具有国际视野的知识分子。', gender: 'neutral' },
+            { id: 50, category: '学识', title: '见多识广', text: '你的阅历丰富，见识广博，对世间万象都有深刻理解，令人敬佩。', gender: 'neutral' },
+            { id: 51, category: '学识', title: '举一反三', text: '你的思维灵活敏捷，能够从一个问题推及其他，学习能力极强。', gender: 'neutral' },
+            { id: 52, category: '学识', title: '融会贯通', text: '你能够将各种知识融会贯通，形成自己独特的见解，是真正的智者。', gender: 'neutral' },
+            { id: 53, category: '学识', title: '才思敏捷', text: '你的思维反应极快，能够迅速理解和回应，是真正的机智过人。', gender: 'neutral' },
+            { id: 54, category: '学识', title: '博览群书', text: '你热爱阅读，涉猎广泛，书籍是你最好的朋友，滋养着你的心灵。', gender: 'neutral' },
+            
+            // ========== 中性 - 性格 (14条) ==========
+            { id: 55, category: '性格', title: '如沐春风', text: '你的性格温和善良，与你相处总能感受到温暖与舒适，是值得深交的挚友。', gender: 'neutral' },
+            { id: 56, category: '性格', title: '坚韧不拔', text: '你有着钢铁般的意志，无论面对什么困难都能迎难而上，是真正的强者风范。', gender: 'neutral' },
+            { id: 57, category: '性格', title: '乐观豁达', text: '你的心态阳光积极，总能看到事物美好的一面，以微笑感染身边的每一个人。', gender: 'neutral' },
+            { id: 58, category: '性格', title: '温柔敦厚', text: '你的性格温和厚道，待人真诚友善，是真正值得信赖的好人。', gender: 'neutral' },
+            { id: 59, category: '性格', title: '刚毅果敢', text: '你性格刚强坚毅，做事果断勇敢，是真正的行动派，令人钦佩。', gender: 'neutral' },
+            { id: 60, category: '性格', title: '谦逊有礼', text: '你为人谦虚谨慎，待人彬彬有礼，是真正的谦谦君子。', gender: 'neutral' },
+            { id: 61, category: '性格', title: '热情开朗', text: '你性格热情奔放，积极向上，总能带给周围人正能量和欢乐。', gender: 'neutral' },
+            { id: 62, category: '性格', title: '沉稳内敛', text: '你性格沉稳冷静，不张扬不浮躁，是真正有定力的人。', gender: 'neutral' },
+            { id: 63, category: '性格', title: '善解人意', text: '你总能理解他人的想法和感受，是真正的知己良友。', gender: 'neutral' },
+            { id: 64, category: '性格', title: '豁达大度', text: '你心胸开阔，不斤斤计较，能够包容他人的过错，是真正的大气之人。', gender: 'neutral' },
+            { id: 65, category: '性格', title: '临危不乱', text: '你在危急时刻能够保持冷静，是真正的定海神针，令人安心。', gender: 'neutral' },
+            { id: 66, category: '性格', title: '真诚待人', text: '你待人真诚，不虚伪不做作，是真正值得深交的朋友。', gender: 'neutral' },
+            { id: 67, category: '性格', title: '积极进取', text: '你永远保持向上的心态，不断追求进步，是真正的进取者。', gender: 'neutral' },
+            { id: 68, category: '性格', title: '宠辱不惊', text: '你面对荣耀和屈辱都能保持平静，是真正有大智慧的人。', gender: 'neutral' },
+            
+            // ========== 中性 - 能力 (14条) ==========
+            { id: 69, category: '能力', title: '运筹帷幄', text: '你善于谋划统筹，能够在复杂的局面中找到最优解，是团队中不可或缺的智囊。', gender: 'neutral' },
+            { id: 70, category: '能力', title: '雷厉风行', text: '你的执行力极强，说到做到，从不拖泥带水，以高效行动书写成功的人生篇章。', gender: 'neutral' },
+            { id: 71, category: '能力', title: '足智多谋', text: '你的头脑灵活，总能想出独特的解决方案，在困境中开辟出一条通往成功的道路。', gender: 'neutral' },
+            { id: 72, category: '能力', title: '独当一面', text: '你能力出众，能够独立处理复杂事务，是真正的中流砥柱。', gender: 'neutral' },
+            { id: 73, category: '能力', title: '举重若轻', text: '你处理复杂事务如同举轻物般轻松，是真正的能力卓越之人。', gender: 'neutral' },
+            { id: 74, category: '能力', title: '胸有成竹', text: '你做事之前已有完整计划，是真正的谋定而后动之人。', gender: 'neutral' },
+            { id: 75, category: '能力', title: '事半功倍', text: '你的做事效率极高，能够用最少的时间达到最好的效果。', gender: 'neutral' },
+            { id: 76, category: '能力', title: '高瞻远瞩', text: '你的眼光长远，能够看到别人看不到的未来，是真正的战略家。', gender: 'neutral' },
+            { id: 77, category: '能力', title: '才干过人', text: '你的才能超越常人，是真正的千里马，必将大有作为。', gender: 'neutral' },
+            { id: 78, category: '能力', title: '随机应变', text: '你反应敏捷，能够根据情况灵活调整策略，是真正的应变高手。', gender: 'neutral' },
+            { id: 79, category: '能力', title: '独具慧眼', text: '你有着独特的眼光，能够发现别人发现不了的机会和价值。', gender: 'neutral' },
+            { id: 80, category: '能力', title: '游刃有余', text: '你处理事务得心应手，是真正的能力超群之人。', gender: 'neutral' },
+            { id: 81, category: '能力', title: '卓尔不群', text: '你的能力出众，超越众人，是真正的佼佼者。', gender: 'neutral' },
+            { id: 82, category: '能力', title: '出类拔萃', text: '你的才华能力超出同类，是真正的杰出人物。', gender: 'neutral' },
+            
+            // ========== 中性 - 品德 (18条) ==========
+            { id: 83, category: '品德', title: '光明磊落', text: '你为人正直坦荡，行事光明正大，从不背后议论是非，是值得信赖的君子。', gender: 'neutral' },
+            { id: 84, category: '品德', title: '一诺千金', text: '你言出必行，承诺的事情必定全力以赴去完成，以诚信赢得了众人的尊重与信赖。', gender: 'neutral' },
+            { id: 85, category: '品德', title: '心怀大爱', text: '你有一颗仁慈的心，总是乐于助人，用自己的善意温暖这个世界，功德无量。', gender: 'neutral' },
+            { id: 86, category: '品德', title: '德高望重', text: '你的品德高尚，声望极高，是真正受人尊敬的长者。', gender: 'neutral' },
+            { id: 87, category: '品德', title: '义薄云天', text: '你的情义深重，如同云天般高远，是真正的义士。', gender: 'neutral' },
+            { id: 88, category: '品德', title: '高风亮节', text: '你的品格高尚，节操清白，是真正的道德楷模。', gender: 'neutral' },
+            { id: 89, category: '品德', title: '两袖清风', text: '你为官或处事清廉正直，是真正的清正廉洁之人。', gender: 'neutral' },
+            { id: 90, category: '品德', title: '浩然正气', text: '你身上有一股正大刚直之气，是真正的正人君子。', gender: 'neutral' },
+            { id: 91, category: '品德', title: '宅心仁厚', text: '你的心地善良仁厚，是真正有大爱之人。', gender: 'neutral' },
+            { id: 92, category: '品德', title: '厚道待人', text: '你为人厚道，待人真诚，是真正的好人。', gender: 'neutral' },
+            { id: 93, category: '品德', title: '克己奉公', text: '你能够约束自己，一心为公，是真正有大义之人。', gender: 'neutral' },
+            { id: 94, category: '品德', title: '舍己为人', text: '你愿意为他人牺牲自己的利益，是真正的大公无私。', gender: 'neutral' },
+            { id: 95, category: '品德', title: '大公无私', text: '你处事公正，不为私利，是真正的公正之人。', gender: 'neutral' },
+            { id: 96, category: '品德', title: '赤子之心', text: '你保持着纯真善良的本心，是真正的赤诚之人。', gender: 'neutral' },
+            { id: 97, category: '品德', title: '见义勇为', text: '你看到正义之事会勇敢去做，是真正的侠义之士。', gender: 'neutral' },
+            { id: 98, category: '品德', title: '德才兼备', text: '你的品德和才能都很优秀，是真正德艺双馨之人。', gender: 'neutral' },
+            { id: 99, category: '品德', title: '知书达理', text: '你熟读诗书，通晓事理，待人接物得体大方，是真正的知性之人。', gender: 'neutral' },
+            { id: 100, category: '品德', title: '宁静致远', text: '你的心境平和宁静，不追逐名利，却能走得更远，是真正有大智慧的人。', gender: 'neutral' }
+        ];
+
+        const MAX_DAILY_DRAWS = 3;
+        const STORAGE_KEY = 'lizhiqian_data';
+        let state = { todayDraws: 0, lastDrawDate: '', history: [], currentQian: null, gender: null };
+        
+        // 字体加载状态
+        let maShanZhengLoaded = false;
+
+        // 预加载马善政楷体
+        function preloadFont() {
+            return new Promise((resolve) => {
+                // 尝试加载字体
+                const font = new FontFace('Ma Shan Zheng', 'url(https://fonts.gstatic.com/s/mashanzheng/v10/NaPecZTRCLxvwo41b4gvzkXaRME.woff2)');
+                
+                font.load().then((loadedFont) => {
+                    document.fonts.add(loadedFont);
+                    maShanZhengLoaded = true;
+                    
+                    // 预热Canvas
+                    const canvas = document.getElementById('shareCanvas');
+                    const ctx = canvas.getContext('2d');
+                    ctx.font = '56px "Ma Shan Zheng", cursive';
+                    ctx.fillText('预', -100, -100);
+                    ctx.font = '58px "Ma Shan Zheng", cursive';
+                    ctx.fillText('测', -100, -100);
+                    ctx.font = '32px "Ma Shan Zheng", cursive';
+                    ctx.fillText('试', -100, -100);
+                    
+                    resolve();
+                }).catch(() => {
+                    // 如果加载失败，使用备用方案
+                    resolve();
+                });
+            });
+        }
+
+        function selectGender(gender) {
+            state.gender = gender;
+            saveState();
+            document.getElementById('genderSelect').classList.add('hidden');
+            document.getElementById('mainPage').classList.add('page-loaded');
+        }
+
+        function initState() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                state = { ...state, ...parsed };
+            }
+            state.todayDraws = 0;
+            state.lastDrawDate = getTodayStr();
+            updateUI();
+            
+            // 如果已选择性别，直接显示主页面
+            if (state.gender) {
+                document.getElementById('genderSelect').classList.add('hidden');
+                document.getElementById('mainPage').classList.add('page-loaded');
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        // 根据性别筛选签文
+        function getFilteredQianData() {
+            if (!state.gender) return QIAN_DATA.filter(q => q.gender === 'neutral');
+            return QIAN_DATA.filter(q => q.gender === state.gender || q.gender === 'neutral');
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particleContainer');
+            const colors = ['#d4a853', '#f0d78c', '#c94c4c', '#ffffff'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = 3 + Math.random() * 6;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const startX = 30 + Math.random() * 40;
+                const delay = Math.random() * 0.8;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${color};
+                    left: ${startX}%;
+                    bottom: 70px;
+                    opacity: 0;
+                    box-shadow: 0 0 ${size * 2}px ${color};
+                `;
+                particle.style.animation = `particleFloat ${1 + Math.random() * 0.5}s ease-out ${delay}s forwards`;
+                container.appendChild(particle);
+            }
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = 2 + Math.random() * 4;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const angle = (Math.PI * 2 / 15) * i;
+                const distance = 60 + Math.random() * 40;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 30;
+                const delay = Math.random() * 0.3;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${color};
+                    left: 50%;
+                    bottom: 100px;
+                    opacity: 0;
+                    box-shadow: 0 0 ${size * 2}px ${color};
+                    --tx: ${tx}px;
+                    --ty: ${ty}px;
+                `;
+                particle.style.animation = `particleSpread ${0.8 + Math.random() * 0.4}s ease-out ${delay}s forwards`;
+                container.appendChild(particle);
+            }
+            
+            const aura = document.getElementById('auraRing');
+            aura.classList.add('aura-active');
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+                aura.classList.remove('aura-active');
+            }, 1600);
+        }
+
+        function drawQian() {
+            if (state.todayDraws >= MAX_DAILY_DRAWS) {
+                showToast('今日签已抽完，明日再来吧');
+                return;
+            }
+
+            const qianTong = document.getElementById('qianTong');
+            const qianSticks = document.getElementById('qianSticks');
+            
+            createParticles();
+            qianTong.classList.add('glowing');
+            qianTong.classList.add('shaking');
+            qianSticks.classList.add('sticks-jumping');
+            document.getElementById('hintText').textContent = '签运流转中...';
+            
+            setTimeout(() => {
+                qianTong.classList.remove('shaking', 'glowing');
+                qianSticks.classList.remove('sticks-jumping');
+                
+                const filteredData = getFilteredQianData();
+                const randomIndex = Math.floor(Math.random() * filteredData.length);
+                const qian = filteredData[randomIndex];
+                
+                state.todayDraws++;
+                state.currentQian = { ...qian, drawTime: new Date().toISOString() };
+                state.history.unshift({ ...state.currentQian, date: getTodayStr() });
+                if (state.history.length > 30) state.history = state.history.slice(0, 30);
+                saveState();
+                
+                generateAndShowQianImage(state.currentQian);
+                updateUI();
+            }, 1500);
+        }
+
+        function generateAndShowQianImage(qian) {
+            const canvas = document.getElementById('shareCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 马善政楷体字体字符串
+            const MSZ_FONT = '"Ma Shan Zheng", cursive';
+            const SERIF_FONT = '"Noto Serif SC", serif';
+            
+            // 背景
+            const gradient = ctx.createLinearGradient(0, 0, 0, 800);
+            gradient.addColorStop(0, '#fdf6e8');
+            gradient.addColorStop(1, '#e8dcc8');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 600, 800);
+            
+            // 边框
+            ctx.strokeStyle = '#d4a853';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(25, 25, 550, 750);
+            ctx.strokeRect(35, 35, 530, 730);
+            
+            // 角落装饰
+            drawCornerDecoration(ctx, 50, 50, 35);
+            drawCornerDecoration(ctx, 550, 50, 35, true);
+            drawCornerDecoration(ctx, 50, 750, 35, false, true);
+            drawCornerDecoration(ctx, 550, 750, 35, true, true);
+            
+            // 标题 - 马善政楷体
+            ctx.fillStyle = '#8b2323';
+            ctx.font = `56px ${MSZ_FONT}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('励志签', 300, 95);
+            
+            // 属性标签
+            const tagText = qian.category;
+            const tagWidth = 110;
+            const tagHeight = 36;
+            const tagX = 300 - tagWidth / 2;
+            const tagY = 145;
+            
+            ctx.strokeStyle = '#d4a853';
+            ctx.lineWidth = 1.5;
+            
+            ctx.beginPath();
+            ctx.moveTo(tagX - 25, tagY + tagHeight / 2);
+            ctx.lineTo(tagX - 8, tagY + tagHeight / 2);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(tagX - 18, tagY + tagHeight / 2 - 4);
+            ctx.lineTo(tagX - 12, tagY + tagHeight / 2);
+            ctx.lineTo(tagX - 18, tagY + tagHeight / 2 + 4);
+            ctx.lineTo(tagX - 24, tagY + tagHeight / 2);
+            ctx.closePath();
+            ctx.fillStyle = '#d4a853';
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.moveTo(tagX + tagWidth + 8, tagY + tagHeight / 2);
+            ctx.lineTo(tagX + tagWidth + 25, tagY + tagHeight / 2);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(tagX + tagWidth + 18, tagY + tagHeight / 2 - 4);
+            ctx.lineTo(tagX + tagWidth + 12, tagY + tagHeight / 2);
+            ctx.lineTo(tagX + tagWidth + 18, tagY + tagHeight / 2 + 4);
+            ctx.lineTo(tagX + tagWidth + 24, tagY + tagHeight / 2);
+            ctx.closePath();
+            ctx.fill();
+            
+            const tagGradient = ctx.createLinearGradient(tagX, tagY, tagX + tagWidth, tagY + tagHeight);
+            tagGradient.addColorStop(0, '#a67c32');
+            tagGradient.addColorStop(0.5, '#d4a853');
+            tagGradient.addColorStop(1, '#a67c32');
+            ctx.fillStyle = tagGradient;
+            
+            ctx.beginPath();
+            ctx.roundRect(tagX, tagY, tagWidth, tagHeight, 18);
+            ctx.fill();
+            
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(tagX + 2, tagY + 2, tagWidth - 4, tagHeight - 4, 16);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#1a0f0a';
+            ctx.font = `600 17px ${SERIF_FONT}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tagText, 300, tagY + tagHeight / 2);
+            
+            // 分隔线
+            ctx.beginPath();
+            ctx.moveTo(120, 210);
+            ctx.lineTo(480, 210);
+            ctx.strokeStyle = '#d4a853';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // 四字词 - 马善政楷体，确保一致
+            ctx.fillStyle = '#2c1810';
+            ctx.font = `58px ${MSZ_FONT}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(qian.title, 300, 300);
+            
+            // 签文解释
+            ctx.fillStyle = '#4a3a2a';
+            ctx.font = `26px ${SERIF_FONT}`;
+            
+            const maxWidth = 420;
+            const lineHeight = 48;
+            const text = qian.text;
+            let lines = [];
+            let currentLine = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                const testLine = currentLine + text[i];
+                if (ctx.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = text[i];
+                } else {
+                    currentLine = testLine;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            
+            const startY = 380;
+            lines.forEach((line, index) => {
+                ctx.fillText(line, 300, startY + index * lineHeight);
+            });
+            
+            // 印章 - 马善政楷体
+            ctx.save();
+            ctx.translate(490, 640);
+            ctx.rotate(15 * Math.PI / 180);
+            ctx.strokeStyle = '#c94c4c';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(-45, -45, 90, 90);
+            ctx.fillStyle = '#c94c4c';
+            ctx.font = `32px ${MSZ_FONT}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('上签', 0, 0);
+            ctx.restore();
+            
+            // Hermit 出品
+            ctx.strokeStyle = '#d4a853';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(180, 705);
+            ctx.lineTo(260, 705);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(340, 705);
+            ctx.lineTo(420, 705);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#d4a853';
+            ctx.beginPath();
+            ctx.moveTo(300, 700);
+            ctx.lineTo(308, 705);
+            ctx.lineTo(300, 710);
+            ctx.lineTo(292, 705);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.fillStyle = '#a67c32';
+            ctx.font = `16px ${SERIF_FONT}`;
+            ctx.textAlign = 'center';
+            ctx.fillText('Hermit 出品', 300, 738);
+            
+            document.getElementById('qianImage').src = canvas.toDataURL('image/png');
+            document.getElementById('qianCard').classList.add('show');
+        }
+
+        function drawCornerDecoration(ctx, x, y, size, flipX, flipY) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+            ctx.strokeStyle = '#d4a853';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, size);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(size, 0);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function closeQianCard() {
+            document.getElementById('qianCard').classList.remove('show');
+        }
+
+        function updateUI() {
+            const remaining = MAX_DAILY_DRAWS - state.todayDraws;
+            document.getElementById('remainingCount').textContent = remaining;
+            const hintText = document.getElementById('hintText');
+            if (remaining <= 0) {
+                hintText.textContent = '今日签已抽完';
+                hintText.classList.remove('float-hint');
+            } else {
+                hintText.textContent = '点击签筒抽签';
+                if (!hintText.classList.contains('float-hint')) hintText.classList.add('float-hint');
+            }
+        }
+
+        function openHistory() {
+            renderHistory();
+            document.getElementById('historyPanel').classList.add('open');
+            document.getElementById('historyOverlay').classList.add('show');
+        }
+
+        function closeHistory() {
+            document.getElementById('historyPanel').classList.remove('open');
+            document.getElementById('historyOverlay').classList.remove('show');
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const empty = document.getElementById('emptyHistory');
+            
+            if (state.history.length === 0) {
+                list.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            list.innerHTML = state.history.map((item, index) => {
+                const genderTag = item.gender === 'male' ? '<span class="gender-tag male">男生</span>' : 
+                                  item.gender === 'female' ? '<span class="gender-tag female">女生</span>' : '';
+                return `
+                <div class="history-item" onclick='showHistoryQian(${index})'>
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center">
+                            <span class="text-xs px-2 py-1 rounded-full" style="background: rgba(212, 168, 83, 0.2); color: var(--gold-light);">${item.category}</span>
+                            ${genderTag}
+                        </div>
+                        <span class="text-xs" style="color: var(--cream); opacity: 0.5;">${item.date}</span>
+                    </div>
+                    <p class="calligraphy text-xl mb-2" style="color: var(--gold-light);">${item.title}</p>
+                    <p class="text-sm" style="color: var(--cream); opacity: 0.8; line-height: 1.7;">${item.text}</p>
+                </div>
+            `}).join('');
+        }
+
+        function showHistoryQian(index) {
+            const qian = state.history[index];
+            if (qian) {
+                state.currentQian = qian;
+                generateAndShowQianImage(qian);
+            }
+        }
+
+        function showToast(message) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 px-6 py-3 rounded-lg text-center z-50';
+            toast.style.cssText = 'background: rgba(212, 168, 83, 0.95); color: #1a0f0a; font-weight: 600;';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 预加载字体
+            await preloadFont();
+            
+            initState();
+            
+            document.getElementById('qianTong').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    drawQian();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
